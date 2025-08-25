@@ -1,0 +1,40 @@
+html
+    head
+        meta(charset='utf-8')
+        title #{title}
+
+        script(src="/jquery/dist/jquery.min.js")
+        script(src="/js/bootstrap.js")
+        script(src="/ckeditor/ckeditor.js")
+
+        link(rel="stylesheet" href="/css/bootstrap.css")
+        link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css")
+        style
+            include ./css/general.css
+        script     
+            include ./scripts/general-jquery.js
+
+    body
+        div(hidden)#generalUserID #{id}
+        div.container-fluid
+            nav.navbar.navbar-expand-lg
+                ul.navbar-nav.center
+                    i.bi.bi-music-note
+                    if username
+                        li.nav-item
+                            a.nav-link.active(href="/user/" + id + "/profile") #{username}
+                    li.nav-item
+                        a.nav-link.active(href="/articles/ArticleList") Главная
+                    if username
+                        li.nav-item
+                            a.nav-link.active.addArticleADMIN(id="addArticleADMIN" href="/articles/addArticle") Добавить статью
+                    if username
+                        li.nav-item
+                            a.nav-link.active(href="/logout") Выйти
+                        i.bi.bi-door-open
+                        
+                    else
+                        li.nav-item
+                            a.nav-link.active(href="/login") Войти
+                        i.bi.bi-box-arrow-in-right
+    block content     

@@ -1,0 +1,40 @@
+extends ./head
+block content
+    script
+        include ./scripts/script-for-user.js
+    body
+        -let ownerAccount = user.id == id
+        div.container-fluid.mt-2.ml-4
+            div.col.w-75.justify-content-md-center
+                h3.header.mb-4 #{user.username}
+                - if (ownerAccount) 
+                    div.form-group.row.mb-4
+                        div.col-1.author Имя: 
+                        div.col-8
+                            input.form-control.general.underline(id="name" type="text", name="name", placeholder="Имя" value=user.name)
+                            span.underline-form-control.w-50
+                            input(id="id" type="hidden", name="id" value = user.id) 
+                - else                             
+                    div.row.mb-4
+                        div.col-1.author Имя:
+                        div.col-1.profile #{user.name}
+                //- - if (ownerAccount) 
+                //-     div.form-group.row.mb-4
+                //-         div.col-1.author Логин:
+                //-         div.col-8
+                //-             input.form-control.general.underline(id="username" type="text", name="name", placeholder="Логин" value=user.username) 
+                //-             span.underline-form-control.w-50
+                //- - else
+                div.row.mb-4
+                    div.col-4.author Логин:
+                    span.col-1.profile #{user.username}
+                div.row.mb-4
+                    div.col-4.author Дата регистрации*:
+                    div.col.profile #{user.registration_date}
+                - if (ownerAccount)
+                    div.row.mb-4
+                        div.col-1
+                            button.form-control.general.author.text.update-btn(type="submit", value="Обновить") Обновить
+        div.otstup
+
+

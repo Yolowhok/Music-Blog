@@ -1,0 +1,28 @@
+extends ./head
+block content
+    body 
+        div.container-fluid.mt-2.ml-4
+            div.col.w-75.justify-content-md-center
+                    h3.header.mb-4 Добавить статью
+                    form(action="/articles/addArticle", method="post")
+                        div.form-group.row
+                            div.col-8
+                                input.form-control.general.underline(type="text", name="name" placeholder="Название" required)
+                                span.underline-form-control.w-50
+                            div.col-2.underline
+                                input.form-control.general.author(type="submit" value="Добавить")
+                        div.form-group.row.mt-4
+                            div.col-8
+                                input.form-control.general.underline(type="text", name="description", placeholder="Описание")
+                                span.underline-form-control.w-50
+                        div.form-group.mt-4
+                            textarea.mt-4#addSubject-Editor(name="value")
+                            script(type='text/javascript').
+                                CKEDITOR.replace('addSubject-Editor', {
+                                        removePlugins: "exportpdf",
+                                        removeButtons: 'PasteFromWord',
+                                        filebrowserUploadUrl: '/articles/uploader', // адрес, который будет обрабатывать загрузку файлов (будем загружать изображения)
+                                        filebrowserUploadMethod: 'form' // указываем, что файлы будут загружаться из формы 
+                                    })
+
+                                

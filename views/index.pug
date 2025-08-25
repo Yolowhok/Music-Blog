@@ -1,0 +1,34 @@
+extends ./head
+block content
+  style 
+    include ./css/audioPlayer.css
+  script 
+    include ./scripts/audioPlayer.js
+  body
+    h1 Описание главной страницы
+    h2 dsds
+    
+    audio(controls)
+        source(src="http://media.w3.org/2010/07/bunny/04-Death_Becomes_Fur.mp4" type='audio/mp4')
+        
+    <div id="project-wrapper">
+      <div id="project-container">
+        <div id="overlay"></div>
+        <div id="content">
+          <h2>Throne</h2>
+          <h3>Bring Me The Horizon</h3>
+          <input type="range" value="30" />
+          <div id="controls">
+            <div class="column"><i class="fa fa-refresh" aria-hidden="true"></i></div>
+            <div class="column"><i class="fa fa-step-backward" aria-hidden="true"></i></div>
+            <div class="column"><i class="fa fa-play play-btn fa-fw" aria-hidden="true"></i></div>
+            <div class="column">
+              <i class="fa fa-step-forward" aria-hidden="true"></i>
+              i.bi.bi-music-note.play-btn
+            </div>
+            <div class="column active"><i class="fa fa-random" aria-hidden="true"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h1 id="dailyui">009</h1>

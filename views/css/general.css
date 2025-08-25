@@ -1,0 +1,413 @@
+:root {
+  --general-shadow: 0 0 1px black;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+}
+.center{
+    display: flex;
+    align-items: center;
+}
+.navbar {
+    background-color: rgb(255, 255, 255)
+} 
+ /*******************************************************************/
+
+
+
+ /***************************** NAV ITEM  ***************************/
+.nav-item::after {
+    display: block;
+    content: '';
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;    
+    transform: scaleX(0);
+
+    border-bottom: 0.5px solid black;
+    transition: transform 250ms ease-in-out;
+}
+.nav-item:hover::after {
+    transform: scaleX(1);
+}
+.nav-item {
+    margin-left: 15px;
+    display: inline-block;
+}
+/*******************************************************************/
+
+
+
+/***************************** NAV LINK  ***************************/
+.nav-link.active {
+    color: black;
+    font-size: large;
+    font-weight: 100;
+}
+.nav-link.active:hover {
+    text-shadow: 0 0 1px black;
+    color: black
+}
+/*******************************************************************/
+
+
+
+/***************************** ICONS  ***************************/
+
+.bi.bi-music-note {
+    font-size: xx-large;
+}
+.bi.bi-music-note:hover {
+    text-shadow: 0 0 3px black;
+}
+.liked {
+  color: red
+}
+.liked:hover {
+  text-shadow: 0 0 3px red;
+}
+.likes {
+  margin-right: 5px;
+}
+.likes-article {
+  margin-right: 5px;
+}
+
+/***************************************************************/
+
+/***************************** header  ***************************/
+
+.header {
+  font-weight: 100;
+  font-size: x-large;
+  text-align: center;
+
+}
+.header:hover {
+  text-shadow: 0 0 1px black;
+  color: black
+}
+/***************************************************************/
+
+.author {
+  font-weight: 100;
+  font-size: large;
+  text-align: left;
+}
+.author:hover {
+  text-shadow: 0 0 1px black;
+  color: black
+}
+
+/***************************** input  ***************************/
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+input::-webkit-input-placeholder {
+  color: #AAA;
+}
+
+input:hover::-webkit-input-placeholder {
+  text-shadow: 0 0 0px rgb(179, 179, 179);
+}
+input:hover {
+  text-shadow: 0 0 1px rgb(0, 0, 0);
+}
+input:focus:not(:hover) {
+  text-shadow: 0 0 0px rgb(179, 179, 179);
+}
+
+/***************************************************************/
+
+/***************************** form-select general  ***************************/
+
+.form-select.general{
+  border: 0.5px solid #000000;
+  }
+.form-select.general:hover {
+    box-shadow: 0 0 4px #909090;
+    border: 2px solid rgb(0, 0, 0);
+}
+.form-select.general:focus {
+    outline: none !important;
+    border: 2px solid rgb(0, 0, 0);
+    background-color: rgb(243, 243, 243);
+    text-shadow: 0 0 0.7px rgb(0, 0, 0);
+}
+.form-select.general:focus:not(:hover) {
+    box-shadow: 0 0 8px #909090;
+    border: 2px solid rgb(0, 0, 0);
+}
+
+/***************************** form-control general  ***************************/
+
+.form-control.general {
+  border: 0px solid #000000;
+  text-align: center;
+}
+.form-control.general::after {
+    border: 0px solid #000000;
+    /* text-align: center; */
+    /* border-bottom: 2px solid black; */
+    /* transform: scaleX(0); */
+    /* transition: transform 250ms ease-in-out; */
+}
+.form-control.general:hover {
+    box-shadow: 0 0 0px #909090;
+    /* border: 0px solid rgb(0, 0, 0); */
+    /* border-bottom: 1px solid black; */
+    /* border-radius: 0; */
+}
+.form-control.general:focus{
+    box-shadow: 0 0 0px #000000;
+    /* text-shadow: 0 0 0.7px rgb(0, 0, 0); */
+    /* border-color: black; */
+}
+/***************************************************************/
+
+
+/***************************** underline form control **********************************/
+.underline-form-control {
+  border-color: white;
+  transform: scaleX(0);
+  border-bottom: 1px solid black;
+  transition: transform 250ms ease-in-out;
+  position:absolute;
+  width: 100%;
+}
+.form-control.general:hover +.underline-form-control {
+  transform: scaleX(1);
+} 
+
+/***************************************************************/
+
+/***************************** underline form control **********************************/
+
+.underline {
+  text-align: center;
+}
+.underline::after {
+  display: block;
+  content: '';
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;    
+  transform: scaleX(0);
+
+  border-bottom: 1px solid black;
+  transition: transform 250ms ease-in-out;
+}
+.underline:hover::after {
+  transform: scaleX(1);
+
+}
+/***************************************************************/
+
+/***************************** article  ***************************/
+
+.otstup {
+    margin-left: 10px;
+}
+.items {
+  display: inline-block;
+  text-align: center;
+  position: relative;
+  width: 520px;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 20px;
+
+  margin-right: 40px;
+  margin-top: 40px;
+}
+.post_hidden {
+  text-align: left;
+  position: absolute;
+  bottom: 0;
+  transform: translateY(100%);
+  padding: 20px;
+  background: #222;
+  transition: 0.34s linear;
+}
+.post_hidden h3 {
+  font-size: 18px;
+  color: #fbfbfb;
+}
+.post_hidden p {
+  font-size: 12px;
+  color: #fbfbfb;
+}
+.post_hidden p {
+  width: 519px;
+}
+.preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+.wrapper {
+  position: relative;
+  width: 520px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.34s linear;
+}
+.item {
+  height: 120px;
+  line-height: 140px;
+}
+.item a {
+  margin: 0 10px;
+  color: #fbfbfb;
+}
+.items:hover .wrapper {
+  opacity: 1;
+  visibility: visible;
+}
+.items:hover .post_hidden {
+  transform: translateY(0);
+}
+  /***************************************************************/
+.testBG {
+  background-color: rgba(255, 0, 0, 0.223);
+  /* text-align: center; */
+}
+.testBG2 {
+  background-color: rgba(0, 255, 13, 0.585);
+}
+.testBG3 {
+  background-color: rgba(85, 0, 255, 0.396);
+
+}
+
+/***********************DIV FOR CKEDITOR**************************/
+
+.div-none {
+  display: none;
+}
+textarea#addSubjectEditor {
+  display: none;
+}
+/***************************************************************/
+
+/*********************** comment **************************/
+
+.btn.general:hover {
+  box-shadow: 0 0 0px #909090;
+}
+.btn.general:focus:not(:hover) {
+  box-shadow: 0 0 0px #909090;
+}
+
+.add-comment {
+  border: 1px solid #909090;
+  text-shadow: 0 0 1px rgb(0, 0, 0);
+
+}
+.add-comment:hover {
+  box-shadow: 0 0 4px #909090;
+  border: 2px solid rgb(0, 0, 0);
+}
+.add-comment:focus {
+  outline: none !important;
+  border: 2px solid rgb(0, 0, 0);
+  background-color: rgb(243, 243, 243);
+  text-shadow: 0 0 1px rgb(0, 0, 0);
+}
+.add-comment:focus:not(:hover) {
+  box-shadow: 0 0 8px #909090;
+  border: 2px solid rgb(0, 0, 0);
+}
+
+.comment {
+  width: 100%;
+  height: max-content;
+  /* text-align: left; */
+
+  border-radius: 10px;
+  border-width: 0.5px;
+  border-color: rgb(153, 153, 153);
+  border-style: solid;
+  background-color: #f1f1f1;
+  
+}
+.comments-btn {
+  background-color: #efefef;
+  border: none;
+  cursor: pointer;
+  height: 40px;
+}
+.comments-btn:hover {
+  text-shadow: var(--general-shadow)
+}
+.comments-btn-article {
+  background-color: #ffffff;
+  border: none;
+  cursor: pointer;
+  height: 40px;
+}
+.comments-btn-article:hover {
+  text-shadow: var(--general-shadow)
+
+}
+.btn-container {
+  width: 100%;
+}
+.like-button {
+  text-align: center;
+}
+.link-on-comment {
+  text-decoration: none;
+  font-weight: 1000;
+  font-size:small;
+  text-align: left;
+  color: #5E985A;
+}
+.link-on-comment.object-link{
+  text-decoration: none;
+  font-weight: 1000;
+  font-size: large;
+  text-align: left;
+  color: #5E985A;
+}
+.link-on-comment:hover {
+  text-shadow: var(--general-shadow);
+  color: black
+}
+
+.profile {
+  text-decoration: none;
+  font-weight: 1000;
+  font-size: large;
+  text-align: left;
+  color: #4C488E
+}
+.profile:hover {
+  color: black;
+  text-shadow: var(--general-shadow);
+}
+
+/***************************************************************/
+
+/***************************************************************/
+.footer {
+  width: 100%;
+  height: 100px;
+}
+.list-user {
+  margin-right: 10px;
+}
+.first-line {
+  background-color: red;
+}
+.register {
+  display: flex;
+  align-items: center;
+
+}
+/***************************************************************/

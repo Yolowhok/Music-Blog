@@ -1,0 +1,17 @@
+extends ./head
+block content
+
+    div.otstup
+        - for (var i = 0; i < article.length; i++) 
+            div.items
+                div.preview
+                    img(src="https://html5book.ru/wp-content/uploads/2016/12/photo-8.jpg")
+                div.wrapper
+                    a(href="/articles/article/" + article[i].id)
+                        div.post_hidden
+                            h3 #{article[i].name}
+                            if !article[i].description 
+                                p  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Amet, eaqueLorem ipsum dolor, sit amet consectetur adipisicing elit. Amet, eaque
+                            else 
+                                p #{article[i].description} 
+

@@ -1,0 +1,53 @@
+extends ./head
+block content
+    script 
+        include ./scripts/script-for-CKEDITOR.js
+    script 
+        include ./scripts/script-for-comment.js
+    div.container
+        h3.header.mb-4.mt-4 Комментарий
+        div.row 
+            div.col-4
+                div.author.mb-4.mt-4 Автор: #{comment.user_name}
+            div.col-4
+                div.author.mb-4.mt-4 Дата создания: #{comment.created_at}
+            div.col-4
+                div.author.mb-4.mt-4 Обновлено*: #{comment.updated_at}
+        div(hidden id="comment_user_id") #{comment.user_id}
+        div(hidden id="current_user_id") #{id}
+        form(action="/articles/article/updateComment/" + comment.id, method="post")
+            div.form-group.mb-3
+                div#value-edit-description.mt-4
+                    // Выводим описание дисциплины, которое сформировано при помощи WYSIWYG-редактора.
+                    // Знак != rобозначает не проверку на неравенство, а то, что выводим код HTML.
+                    // Если поставить знак равенства, то код HTML будет воспринят в качестве простой строки.
+                    //- div.mb-4.mt-4!=subject.description
+                    span#testSpanForTextArea(escaped)
+                // по умолчанию скрываем редактор, его будем отображать при нажатии на кнопку "Редактировать описание"
+                div.div-none.mt-3#form-edit-description
+                    textarea#addSubjectEditor(name="value")!=comment.value
+                    script(type='text/javascript').
+                        var editor = CKEDITOR.replace('addSubjectEditor', {
+                                removePlugins: "exportpdf",
+                                removeButtons: 'PasteFromWord',
+                                filebrowserUploadUrl: '/articles/uploader',
+                                filebrowserUploadMethod: 'form'
+                            }
+                        );
+            div.row
+                div.col-4
+                    input.btn.general.author#button-edit-description(type="button" value="Редактировать статью")
+                div.col-4
+                    input.form-control.general.author.text.update-btn(type="submit", value="Обновить")
+        form(action="/article/deleteComment/" + comment.id, method="post") 
+            input.btn.general.author.delete-article-btn(type="submit", value="Удалить")
+
+        div.row 
+            div.col-1.list-user
+                div.author Понравилось: 
+            div.col   
+                -for (let i = 0; i<user.length; i++)
+                    a.profile(href="/user/" + user[i].user_id + "/profile") #{user[i].name} 
+                        
+
+    div.container.footer    

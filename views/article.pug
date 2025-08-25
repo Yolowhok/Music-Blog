@@ -1,0 +1,107 @@
+extends ./head
+block content
+    script 
+        include ./scripts/script-for-CKEDITOR.js
+    script 
+        include ./scripts/script-for-addComment.js
+    style 
+        include ./css/comments.css
+    -let text = `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`
+                    
+    div.container
+            h3.header.mb-4.mt-4 #{article.name}
+            div.row 
+                div.col-4
+                    div.author.mb-4.mt-4 Автор: 
+                        -if (author.name!="Аккаунт удалён")
+                            a.profile(href="/user/"+ author.id + "/profile") #{author.name}
+                        -else 
+                            #{author.name}
+                div.col-4
+                    div.author.mb-4.mt-4 Дата создания: #{article.created_at}
+                div.col-4
+                    div.author.mb-4.mt-4 Обновлено*: #{article.updated_at}
+            div(hidden id="article_user_id") #{article.user_id}
+            form(action="/articles/updateArticle/" + article.id, method="post")
+                input(type="hidden", name="name" value=article.name)
+
+                div.form-group.mb-3
+                    div#value-edit-description.mt-4
+                        // Выводим описание дисциплины, которое сформировано при помощи WYSIWYG-редактора.
+                        // Знак != обозначает не проверку на неравенство, а то, что выводим код HTML.
+                        // Если поставить знак равенства, то код HTML будет воспринят в качестве простой строки.
+                        //- div.mb-4.mt-4!=subject.description
+                        span#testSpanForTextArea(escaped)
+                    // по умолчанию скрываем редактор, его будем отображать при нажатии на кнопку "Редактировать описание"
+                    div.div-none.mt-3#form-edit-description
+                        textarea#addSubjectEditor(name="value")!=article.value
+                        script(type='text/javascript').
+                            var editor = CKEDITOR.replace('addSubjectEditor', {
+                                    removePlugins: "exportpdf",
+                                    removeButtons: 'PasteFromWord',
+                                    filebrowserUploadUrl: '/subjects/uploader',
+                                    filebrowserUploadMethod: 'form'
+                                }
+                            );
+                div.row
+                    div.col-4
+                        input.btn.general.author#button-edit-description(type="button" value="Редактировать статью")
+                    div.col-4
+                        input.form-control.general.author.text.update-btn(type="submit", value="Обновить")
+
+            form(action="/articles/deleteArticle/" + article.id, method="post") 
+                input.btn.general.author.delete-article-btn(type="submit", value="Удалить")
+
+            div.row(id="article-likes")
+                div.col.d-flex.flex-row-reverse
+                    button.comments-btn-article
+                        span.likes-article
+                        i.bi.bi-heart-fill.like-comment-article 
+
+            div.row 
+                div.col-1.list-user
+                    div.author Понравилось: 
+                div.col   
+                    -for (let i = 0; i<UserLikes.length; i++)
+                        a.profile(href="/user/" + UserLikes[i].id + "/profile") #{UserLikes[i].username} 
+                        
+            div.container.footer    
+
+            div.container
+                    textarea.form-control.add-comment(id="value" name="value", cols="30", rows="10" required) 
+                    input.btn.general.author(id="addComments" type="button", value="Добавить комментарий") 
+
+                    input(id="userID" type="hidden", name="user_id" value=id)
+                    input(id="articleID" type="hidden" name="article_id" value=article.id)
+
+            div.container(id="container-for-comment")
+
+            div.container#commendContainerGenenral  
+                -for (let i = comment.length-1; i >= 0; i--)
+                    - let currentID = comment[i].user_id
+                    div.container.comment.mt-4.testAMOUNT(id=comment[i].id)
+                        div.container
+                            a.profile(href="/user/"+ comment[i].user_id +"/profile/") #{comment[i].user_name} 
+                            a(href="/articles/article/comment_id/" + comment[i].id)  ##{comment[i].id}
+                            button.comments-btn
+                                span.likes 
+                                i.bi.bi-heart-fill.like-comment 
+                            span Создан: #{comment[i].created_at} 
+                            if (comment[i].updated_at) 
+                                span Изменён*: #{comment[i].updated_at}
+                        div.container
+                            p.mt-1.subject-id-link
+                            p!=comment[i].value
+                        div.row
+                            div.col.col-1
+                                button.comments-btn.answer-btn Ответить  
+                                input(type="hidden", value=comment[i].id)
+                            -if (currentID == id)               
+                                div.col.col-1
+                                    button.comments-btn.delete-btn(value=comment[i].id)  Удалить
+                        div.row
+                            div.col.answers-link
+                                input(type="hidden", name="comment_id" value=comment[i].id)
+            div.container.footer    
+                
+
